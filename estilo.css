@@ -1,0 +1,181 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+  }
+  html, body {
+    height: 100%;
+  }
+  body {
+    color: #ffffff;
+    background: radial-gradient(circle at 20% 10%, #ff80b5 0%, #ff4d8f 35%, #0f0f12 92%);
+    overflow: hidden;
+  }
+  .header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 60px;
+    background: rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(12px);
+    z-index: 30;
+    animation: fadeInDown 0.9s ease;
+  }
+  .logo {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 1px;
+  }
+  .logo span {
+    color: #ffb6d9;
+    font-weight: 700;
+  }
+  .nav a {
+    color: #fff;
+    text-decoration: none;
+    margin-left: 30px;
+    font-weight: 600;
+    opacity: 0.95;
+    transition: color 0.22s ease, transform 0.18s ease;
+  }
+  .nav a:hover {
+    color: #ffd0e6;
+    transform: translateY(-3px);
+  }
+  .hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100vh;
+    padding: 0 80px;
+    gap: 40px;
+  }
+  .text-content {
+    max-width: 48%;
+    z-index: 10;
+  }
+  .text-content h1 {
+    font-size: 4rem;
+    line-height: 1.02;
+    margin-bottom: 18px;
+    text-shadow: 0 6px 30px rgba(0, 0, 0, 0.45);
+  }
+  .text-content p {
+    font-size: 1.05rem;
+    margin-bottom: 30px;
+    color: rgba(242, 242, 242, 0.95);
+    max-width: 520px;
+  }
+  button {
+    background: linear-gradient(90deg, #8a2be2, #a64dff);
+    border: none;
+    padding: 14px 38px;
+    border-radius: 40px;
+    color: white;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(138, 43, 226, 0.4);
+  }
+  button:hover {
+    transform: translateY(-5px) scale(1.05);
+    background: linear-gradient(90deg, #9b3cff, #b366ff);
+    box-shadow: 0 0 25px #b366ff, 0 0 50px rgba(179, 102, 255, 0.3);
+  }
+  .image-content {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+.image-content .shoe {
+  width: 100%;
+  max-width: 720px;
+  height: auto;
+  object-fit: contain;
+  transform-origin: center;
+  animation: float 4.6s ease-in-out infinite;
+  filter: drop-shadow(0 30px 55px rgba(0, 0, 0, 0.55));
+  border-radius: 14px;
+}
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up {
+    opacity: 0;
+    transform: translateY(32px);
+    animation: fadeUp 1s cubic-bezier(.2,.9,.2,1) forwards;
+  }
+  .fade-up-delay {
+    opacity: 0;
+    transform: translateY(32px);
+    animation: fadeUp 1s cubic-bezier(.2,.9,.2,1) forwards;
+    animation-delay: 0.18s;
+  }
+  .fade-up-btn {
+    opacity: 0;
+    transform: translateY(32px);
+    animation: fadeUp 1s cubic-bezier(.2,.9,.2,1) forwards;
+    animation-delay: 0.34s;
+  }
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes float {
+    0% { transform: translateY(0px) rotate(-1.2deg); }
+    25% { transform: translateY(-12px) rotate(0.6deg); }
+    50% { transform: translateY(-6px) rotate(-0.8deg); }
+    75% { transform: translateY(-12px) rotate(0.4deg); }
+    100% { transform: translateY(0px) rotate(-1.2deg); }
+  }
+  @media (max-width: 1000px) {
+    .hero {
+      flex-direction: column;
+      padding: 90px 30px 40px;
+      gap: 28px;
+      justify-content: center;
+    }
+  
+    .text-content {
+      max-width: 100%;
+      text-align: center;
+    }
+  
+    .text-content h1 {
+      font-size: 2.6rem;
+    }
+  
+    .image-content .shoe {
+      max-width: 420px;
+    }
+  
+    .header {
+      padding: 14px 28px;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .text-content h1 {
+      font-size: 2.1rem;
+    }
+  
+    .image-content .shoe {
+      max-width: 300px;
+    }
+  
+    .nav a {
+      margin-left: 18px;
+      font-size: 0.95rem;
+    }
+  }
+  
